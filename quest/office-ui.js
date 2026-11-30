@@ -556,7 +556,7 @@
   async function mockExam() {
     const s = S();
     const jobs = X.mockExam(E.rnd, s);
-    await E.say(`Mock exam: ${jobs.length} questions like the written exam, financial accounting and consolidation. Paper and pen ready. No hints until the end of each question.`, "Giulia");
+    await E.say(`Mock exam: ${jobs.length} questions like the written exam, covering topics from the AFC course. Paper and pen ready. No hints until the end of each question.`, "Giulia");
     E.closeDialog();
     E.music("battle");
     const res = [];
@@ -1162,6 +1162,26 @@
     ], who);
   }
 
+  function formulaReview() {
+    const groups = window.OfficeFormulas;
+    const cards = index => groups[index][1].map(([prompt, formula, explanation]) =>
+      `<details><summary>${esc(prompt)}</summary><p><strong>${esc(formula)}</strong></p><p>${esc(explanation)}</p></details>`
+    ).join("");
+    return screen(`<section data-formula-review lang="it"><h2>Ripasso formule</h2>
+      <label>Argomento <select data-topic-picker>${groups.map(([name], i) => `<option value="${i}">${esc(name)}</option>`).join("")}</select></label>
+      <p class="small">Prova a ricordare la formula, poi apri la domanda per verificarla.</p>
+      <div data-formula-cards>${cards(0)}</div>
+      <div class="menu-list"><button type="button" data-formula-back>▸ INDIETRO</button></div></section>`, (root, done) => {
+      const picker = root.querySelector("[data-topic-picker]");
+      picker.focus();
+      root.onchange = () => { root.querySelector("[data-formula-cards]").innerHTML = cards(Number(picker.value)); };
+      root.onclick = ev => { if (ev.target.closest("[data-formula-back]")) done(); };
+      root.querySelector("[data-formula-review]").onkeydown = ev => {
+        if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); done(); }
+      };
+    });
+  }
+
   // ---------- The career menu ----------
   function menu() {
     const s = S();
@@ -1188,6 +1208,7 @@
         <button data-m="weak">▸ EXAM PREP · WEAK SPOTS</button>
         <button data-m="ladder">▸ CAREER LADDER</button>
         <button data-m="codex">▸ CODEX</button>
+        <button data-m="formulas" lang="it">▸ RIPASSO FORMULE</button>
         <a class="menu-link" href="${E.contactHref()}">✉ SUGGESTIONS OR THANKS</a>
         <button data-m="title">▸ TITLE SCREEN</button>
         <button data-m="close">▸ BACK TO WORK</button>
@@ -1206,6 +1227,12 @@
         root.onclick = null;
         await (m === "books" ? companyBooks() : dashboard());
         return menu();
+      }
+      if (m === "formulas") {
+        await formulaReview();
+        menu();
+        root.querySelector('[data-m="formulas"]').focus();
+        return;
       }
       if (m === "weak") {
         const rows = Object.entries(s.patterns || {}).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]);
@@ -1228,7 +1255,7 @@
 
   window.OfficeUI = {
     install(engine) { E = engine; },
-    hud, drawOver, onStep, use, begin, resume, menu, num,
+    hud, drawOver, onStep, use, begin, resume, menu, formulaReview, num,
     // for automated play-throughs
     _: { current: () => current, take, work, finish, afterJob, goHome, annualReport, interview, desk, inbox, books, giulia, marco, cabinet }
   };

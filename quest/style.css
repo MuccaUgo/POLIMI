@@ -255,3 +255,8 @@ textarea.code { width: 100%; margin-top: 10px; font-family: ui-monospace, Menlo,
 .calc-keys button[hidden] { display: none; }
 .calc-keys button.use[hidden] + .eq { grid-column: span 5; }
 input.calc-filled { background: #f4d24c !important; transition: background .2s; }
+
+[data-formula-review] select { display: block; width: 100%; margin-top: 4px; padding: 8px; font: inherit; color: var(--ink); background: var(--cream); }
+[data-formula-review] details { border-bottom: 2px dotted #c9b58a; }
+[data-formula-review] summary { padding: 12px 0; cursor: pointer; }
+[data-formula-review] details p { margin: 0 0 10px; overflow-wrap: anywhere; }

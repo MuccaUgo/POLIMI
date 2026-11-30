@@ -8,7 +8,7 @@
   const TILE = 16, VW = 10, VH = 9;
   const DELTA = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   const CAREER_KEY = "afc_career";
-  const VERSION = 27;
+  const VERSION = 29;
   const GAME_URL = "https://muccaugo.github.io/POLIMI/quest/";
   // Installing on the Home screen. Android/Chrome offers its own install prompt; iPhone needs Safari's Share menu.
   let installEvt = null;
@@ -304,6 +304,7 @@
         <div class="menu-list">
           ${job ? `<button data-t="cgo">▸ CONTINUE · ${esc((OL.rankFor(OL.normalizeCareer(job)).name || "").toUpperCase())}</button>` : ""}
           <button data-t="cnew">▸ NEW CAREER</button>
+          <button data-t="formulas" lang="it">▸ RIPASSO FORMULE</button>
         </div>
       </div>
       ${isInstalled() ? "" : `<div class="install"><b>📲 Add it to your Home screen</b><p>${esc(INSTALL_HOWTO[platform()])}</p>
@@ -331,6 +332,12 @@
       const b = ev.target.closest("[data-t]"); if (!b) return;
       overlay.onclick = null;
       const t = b.dataset.t;
+      if (t === "formulas") {
+        await UI.formulaReview();
+        titleScreen();
+        overlay.querySelector('[data-t="formulas"]').focus();
+        return;
+      }
       if (t === "import") { await importScreen(); return; }
       if (t === "share") { await shareScreen(); return; }
       if (t === "install") {
@@ -571,6 +578,8 @@
 
   const KEYS = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right" };
   document.addEventListener("keydown", ev => {
+    // Let the browser handle native buttons, the topic picker and the reveal controls.
+    if (ev.target.closest && ev.target.closest('[data-formula-review], [data-t="formulas"], [data-m="formulas"]')) return;
     if (ev.target.closest && ev.target.closest("input, select, textarea")) return;
     if (ev.repeat && !KEYS[ev.key]) return;
     const dir = KEYS[ev.key];
