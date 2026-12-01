@@ -42,6 +42,8 @@ Cost accounting (chapters 6–9) and consolidation (chapter 10) will join the sa
 
 ## Pixel-art career: PolimiAFC
 
+Write all player-facing content in English, including dialogue, menus and Formula Review. Use the AFC lectures and exercise sessions for terminology and calculation conventions.
+
 [`quest/`](quest/) is **PolimiAFC**, a pixel-art **career** at PolimiAFC S.p.A., an accounting firm that is
 itself a company with shares. (It began as the Ledger Quest RPG; the adventure has since been retired to focus
 on the career, and old adventure saves are dropped.) You start as an intern in a pixel-art office. Clients drop documents in the inbox and you

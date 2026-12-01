@@ -1,53 +1,59 @@
-// AFC recall cards: [question, formula, interpretation]. Amounts and rates
-// follow the conventions used by the corresponding PolimiAFC exercise.
+// AFC recall cards: [question, formula, interpretation]. Use the course's
+// definitions and the assumptions specified in the corresponding exercise.
 window.OfficeFormulas = [
-  ["Bilancio e consolidamento", [
-    ["Come ricavi l’equity dallo stato patrimoniale?", "Equity = attività − passività", "Se le attività sono 150 e le passività 90, ai soci spettano 60."],
-    ["Come passi dall’EBITDA all’EBIT?", "EBIT = EBITDA − D&A", "D&A indica depreciation and amortisation. Con EBITDA 50 e ammortamenti 8, l’EBIT è 42."],
-    ["Come varia la partecipazione con l’equity method?", "Valore finale = valore iniziale + quota di utile − quota di dividendi", "Con una quota del 30%, un utile di 100 e dividendi di 20, la partecipazione cresce di 24, a parità di altre variazioni."],
-    ["Come calcoli il goodwill con il metodo parziale?", "Goodwill = prezzo pagato − quota acquisita × fair value delle attività nette identificabili", "Paghi 90 per l’80% di attività nette che valgono 100. Il goodwill è 10."]
+  // Lectures 03–04: financial statements and consolidation.
+  ["Financial statements and consolidation", [
+    ["How do you find equity on the balance sheet?", "Equity = assets − liabilities", "If assets are 150 and liabilities are 90, shareholders have a residual claim of 60."],
+    ["How do you get EBIT from EBITDA?", "EBIT = EBITDA − depreciation and amortisation", "With EBITDA of 50 and depreciation and amortisation of 8, EBIT is 42."],
+    ["How does the equity method change the carrying amount of an investment?", "Closing investment = opening investment + share of profit − share of dividends", "A 30% interest in a company that earns 100 and distributes 20 increases the investment by 24, all else equal."],
+    ["How do you calculate partial goodwill on acquisition?", "Partial goodwill = price paid − ownership share × fair value of identifiable net assets", "Paying 90 for an 80% interest in net assets worth 100 gives goodwill of 10."]
   ]],
-  ["Redditività e leva", [
-    ["ROE: qual è il rendimento dei soci?", "ROE = utile netto / equity", "Numeratore e denominatore si riferiscono entrambi agli azionisti."],
-    ["ROA: quanto rendono tutte le attività?", "ROA = EBIT / attività totali", "È anche EBIT margin × asset turnover, se usi gli stessi ricavi e le stesse attività."],
-    ["ROI: quale capitale metti sotto l’EBIT?", "ROI = EBIT / (equity + debiti finanziari)", "Nel gioco il denominatore include i debiti finanziari sia correnti sia non correnti."],
-    ["ROCE: cosa cambia rispetto al ROI?", "ROCE = EBIT / (equity + debiti finanziari non correnti)", "La convenzione AFC usa il capitale a lungo termine. Con EBIT 30, equity 200 e debito a lungo 100, il ROCE è 10%."],
-    ["EBIT margin: quanto resta di ogni euro di ricavi?", "EBIT margin = EBIT / ricavi operativi", "Un EBIT di 12 su ricavi di 100 dà un margine del 12%."],
-    ["Quando la leva finanziaria aumenta il ROE?", "ROE = [ROI + (D/E) × (ROI − r)] × s", "D è il debito finanziario, r il suo costo, s la quota di utile ante imposte trattenuta dopo le imposte. Se ROI supera r, lo spread è positivo."],
-    ["Come misuri il residual income nel gioco?", "RI = EBIT − k × capitale investito", "Con EBIT 12, capitale investito 100 e costo del capitale k dell’8%, il risultato residuo è 4 in unità monetarie."]
+  // Lectures 07–08 and the ENI–TotalEnergies financial analysis exercise.
+  ["Profitability and leverage", [
+    ["What return did shareholders earn on their equity?", "ROE = net profit / equity", "Both figures refer to shareholders. Use the closing or average balance specified in the question."],
+    ["How do you measure the operating return on all assets?", "ROA = EBIT / total assets", "EBIT margin × asset turnover gives the same result when both ratios use the same revenues and asset base."],
+    ["Which capital base does AFC use for ROI?", "ROI = EBIT / (equity + financial liabilities)", "Include both current and non-current interest-bearing liabilities."],
+    ["Which capital base does AFC use for ROCE?", "ROCE = EBIT / (equity + non-current financial liabilities)", "With EBIT of 30, equity of 200 and long-term financial debt of 100, ROCE is 10%."],
+    ["How much operating profit does each euro of sales generate?", "EBIT margin = EBIT / sales revenue", "EBIT of 12 on sales of 100 gives an EBIT margin of 12%."],
+    ["When does leverage increase ROE, all else equal?", "ROE = [ROI + (D/E) × (ROI − r)] × s", "D is financial debt, r is net financial costs divided by D, and s is net profit divided by profit before tax. A positive spread (ROI − r) amplifies the return when s is positive."],
+    ["How does AFC calculate residual income?", "RI = EBIT − k × invested capital", "Invested capital is equity plus financial liabilities. EBIT of 12 on capital of 100 at a required return of 8% gives residual income of 4."]
   ]],
-  ["Circolante e liquidità", [
-    ["DSO: in quanti giorni incassi dai clienti?", "DSO = crediti commerciali / ricavi annui × 365", "Crediti 20 su ricavi annui 200 equivalgono a 36,5 giorni."],
-    ["DPO: in quanti giorni paghi i fornitori?", "DPO = debiti commerciali / acquisti annui × 365", "Abbina i debiti verso fornitori agli acquisti che li hanno generati."],
-    ["Come calcoli i giorni di magazzino?", "Giorni di magazzino = 365 / inventory turnover", "Nel caso ENI del corso, turnover = ricavi / rimanenze. Usa la base indicata dalla traccia."],
-    ["Come calcoli il cash conversion cycle?", "CCC = giorni di magazzino + DSO − DPO", "I giorni concessi dai fornitori riducono il tempo per cui devi finanziare il ciclo."],
-    ["Come cambia la liquidità passando dal current al quick ratio?", "Current ratio = attività correnti / passività correnti. Quick ratio = (cassa + investimenti a breve + crediti) / passività correnti", "Il quick ratio considera le risorse disponibili senza vendere il magazzino."],
-    ["Quale segno ha un aumento del NOWC nel cash flow?", "ΔNOWC = NOWC finale − NOWC iniziale. Effetto sul flusso = −ΔNOWC", "Nel DCF semplificato, NOWC = crediti commerciali + rimanenze − debiti commerciali. Un aumento da 20 a 27 assorbe 7 di cassa."]
+  ["Working capital and liquidity", [
+    ["How many days does it take to collect from customers?", "DSO = trade receivables / annual sales revenue × 365", "Receivables of 20 on annual sales of 200 imply 36.5 days sales outstanding."],
+    ["How many days does the company take to pay suppliers?", "DPO = trade payables / annual purchases × 365", "Match supplier balances to the purchases that generated them."],
+    ["How do you convert inventory turnover into days?", "Inventory days = 365 / inventory turnover", "In the course’s ENI exercise, inventory turnover equals revenues divided by inventories. Use the basis given in the question."],
+    ["How much of capital expenditure is covered by operating cash flow?", "Capex coverage = cash flow from operating activities / capital expenditure", "Operating cash flow of 120 and capital expenditure of 100 give coverage of 1.2 times, or 120%."],
+    ["Which assets count in the current and quick ratios?", "Current ratio = current assets / current liabilities. Quick ratio = (cash and cash equivalents + short-term investments + receivables) / current liabilities", "Both ratios use the same denominator. The quick ratio measures how much can be covered without selling inventory."],
+    ["How does an increase in operating working capital affect cash flow?", "ΔNOWC = closing NOWC − opening NOWC. Cash flow effect = −ΔNOWC", "In the simplified DCF exercise, NOWC is trade receivables plus inventories less trade payables. A rise from 20 to 27 absorbs 7 of cash."]
   ]],
-  ["DCF e costo del capitale", [
-    ["Come passi dall’EBIT al flusso per tutti i finanziatori?", "FCFF = EBIT × (1 − t) + D&A − ΔNOWC − capex netto", "t è l’aliquota fiscale. Aggiungi gli ammortamenti e sottrai gli investimenti netti e l’aumento del circolante."],
-    ["Come passi dal FCFF al FCFE nello schema AFC?", "FCFE = FCFF + (proventi finanziari − oneri finanziari) × (1 − t) + debito netto raccolto + apporti netti di capitale − dividendi", "Usa questo ponte nelle tracce AFC che includono i movimenti di capitale e i dividendi. Debito netto raccolto = nuovi prestiti − rimborsi."],
-    ["CAPM: quanto rendimento chiedono gli azionisti?", "kₑ = rf + βL × (rₘ − rf)", "Con tasso privo di rischio 3%, beta 1,5 e premio di mercato 4%, il costo dell’equity è 9%."],
-    ["Come trasferisci il beta di un peer al target?", "βU = βL,peer / [1 + (1 − tpeer) × (D/E)peer]. Poi βL,target = βU × [1 + (1 − ttarget) × (D/E)target]", "Prima rimuovi la leva del peer. Se hai più peer, fai la media dei beta unlevered prima di applicare la leva del target."],
-    ["WACC: come combini capitale proprio e debito?", "WACC = kₑ × E/(D + E) + kd × (1 − t) × D/(D + E)", "E è l’equity e D il debito finanziario. Applica lo scudo fiscale una sola volta e usa i pesi richiesti dalla traccia."],
-    ["Quale flusso entra nel terminal value a crescita costante?", "TV al tempo T = flusso di T+1 / (k − g)", "Usa il primo flusso dopo il piano. Per una perpetuità serve k > g. Per riportare il TV a oggi dividilo per (1 + k) elevato a T."],
-    ["Come passi dal piano industriale all’enterprise value di oggi?", "EV oggi = Σ [FCFF(t) / (1 + WACC)^t] + TV(T) / (1 + WACC)^T", "La somma va dall’anno 1 a T. Sconta ciascun FCFF fino a oggi. Per una valutazione diretta dell’equity usa invece FCFE, terminal value dell’equity e costo dell’equity."]
+  // Lectures 12, 14 and 17: DCF methods and exercise sessions.
+  ["Discounted cash flow and cost of capital", [
+    ["How do you get from EBIT to free cash flow to the firm?", "FCFF = EBIT × (1 − t) + D&A − ΔNOWC − net capex", "Apply the operating tax rate t, add back depreciation and amortisation, then deduct the increase in working capital and net capital expenditure."],
+    ["How does the AFC exercise bridge FCFF to FCFE?", "FCFE = FCFF + (financial income − financial expenses) × (1 − t) + net new borrowing + net share capital raised − dividends", "Lecture 12 includes cash movements in share capital and dividends. Net new borrowing is debt issued less principal repaid."],
+    ["What return do shareholders require under CAPM?", "ke = rf + levered beta × (market return − rf)", "With a risk-free rate of 3%, equity beta of 1.5 and a market risk premium of 4%, the cost of equity is 9%."],
+    ["How do you adjust a peer’s equity beta for the target’s leverage?", "Unlevered beta = peer equity beta / [1 + (1 − peer tax rate) × peer D/E]. Target equity beta = unlevered beta × [1 + (1 − target tax rate) × target D/E]", "Unlever each peer using its own leverage and tax rate. Average the unlevered betas before applying the target’s leverage."],
+    ["How do you combine the costs of debt and equity?", "WACC = ke × E/(D + E) + kd × (1 − t) × D/(D + E)", "E is equity, D is financial debt and kd is the pre-tax cost of debt. Use the weights specified in the exercise and apply the tax shield once."],
+    ["Which cash flow goes into a growing perpetuity?", "TV(T) = cash flow in year T+1 / (k − g)", "Use the first flow beyond the explicit plan. The discount rate k must exceed perpetual growth g. Discount the terminal value back T years."],
+    ["How do you turn forecast FCFF into enterprise value today?", "EV today = Σ [FCFF(t) / (1 + WACC)^t] + TV(T) / (1 + WACC)^T", "Sum the discounted flows from year 1 through T. For a direct equity valuation, discount FCFE and the equity terminal value at the cost of equity."]
   ]],
-  ["Valutazione relativa", [
-    ["Quale valore ottieni applicando EV/EBITDA?", "EV del target = multiplo EV/EBITDA dei peer × EBITDA del target", "Con un multiplo di 6× e EBITDA di 10 milioni, l’enterprise value è 60 milioni."],
-    ["Come passi dall’enterprise value all’equity value?", "Equity value = EV − debito finanziario netto", "È il ponte semplificato. Da EV 60 e debito netto 15 ottieni equity 45, a parità di altre rettifiche."],
-    ["Quale valore ottieni applicando il P/E?", "Equity value = P/E dei peer × utile netto del target", "Su base per azione la stessa relazione è prezzo = P/E × EPS. Evita il P/E quando una perdita rende il confronto poco significativo."]
+  // Lectures 15–16: relative valuation and comparable companies.
+  ["Relative valuation", [
+    ["What value does a peer EV/EBITDA multiple give you?", "Target EV = peer EV/EBITDA multiple × target EBITDA", "A 6× multiple applied to EBITDA of €10m gives an enterprise value of €60m."],
+    ["How do you get from enterprise value to equity value?", "Equity value = enterprise value − net financial debt", "In the simplified bridge, enterprise value of 60 and net financial debt of 15 give equity value of 45."],
+    ["What value does a peer P/E multiple give you?", "Equity value = peer P/E × target net earnings attributable to shareholders", "On a per-share basis, price equals P/E times earnings per share. A loss makes an earnings multiple difficult to interpret."]
   ]],
-  ["Budget e controllo", [
-    ["Quante unità devi produrre?", "Produzione = vendite previste + scorte finali desiderate − scorte iniziali", "Con vendite 100 e magazzino prodotti finiti che sale da 20 a 30 devi produrre 110 pezzi."],
-    ["Quanta materia prima devi acquistare?", "Acquisti = produzione × consumo unitario + scorte finali di materia − scorte iniziali di materia", "Fabbisogno e scorte devono essere nella stessa unità fisica, per esempio kg."],
-    ["Quanta cassa rimane prima del finanziamento?", "Cassa finale = cassa iniziale + incassi − pagamenti", "Una vendita di dicembre incassata a gennaio entra nel budget di cassa di gennaio."],
-    ["Come adegui il budget al volume effettivo?", "Costo a budget flessibile = costi fissi di budget + costo variabile standard unitario × volume effettivo", "Confrontalo con il costo effettivo allo stesso volume. I costi fissi devono restare nel loro intervallo di validità."],
-    ["Come ripartisci i costi corporate con un driver?", "Costo allocato alla BU = costo del pool × driver della BU / driver totale", "Se una business unit usa il 25% dei ticket, assorbe 30 mila euro di un servizio da 120 mila."],
-    ["Qual è il transfer price minimo per la BU venditrice?", "Prezzo minimo unitario = costo incrementale unitario + costo opportunità unitario", "Con capacità libera e nessun impiego alternativo il costo opportunità è zero. Con capacità satura aggiungi il margine di contribuzione perso."]
+  // Lectures 18–19, transfer pricing and the control section of the exam collection.
+  ["Budgeting and control", [
+    ["How many units must the company produce?", "Production units = budgeted unit sales + desired closing finished goods − opening finished goods", "To sell 100 units and increase stock from 20 to 30, produce 110 units."],
+    ["How much raw material must purchasing order?", "Purchases = units to produce × material usage per unit + desired closing materials inventory − opening materials inventory", "Express usage and inventories in the same physical unit, such as kilograms."],
+    ["How much cash is available before new financing?", "Closing cash before financing = opening cash + expected receipts − scheduled payments", "A December sale collected in January enters January’s cash receipts."],
+    ["How do you flex the cost budget to actual output?", "Flexible budget cost = budgeted fixed costs + standard variable cost per unit × actual units", "Compare with actual cost at the same volume. The fixed-cost assumption applies within the relevant activity range."],
+    ["How do you allocate a corporate cost pool using a driver?", "Cost allocated to a business unit = pool cost × unit’s driver usage / total driver usage", "A business unit using 25% of support tickets receives €30k of a €120k pool."],
+    ["What is the lowest transfer price the selling unit can accept?", "Minimum unit transfer price = incremental cost per unit + opportunity cost per unit", "Unused capacity with no alternative use has zero opportunity cost. At full capacity, include the contribution lost on displaced sales."]
   ]],
-  ["KPI e sostenibilità", [
-    ["Come misuri il tasso di consegne puntuali?", "On-time delivery = consegne puntuali / totale consegne considerate × 100", "Confronta siti diversi usando la stessa scadenza, lo stesso periodo e lo stesso evento di consegna."],
-    ["Come misuri l’intensità delle emissioni?", "Intensità = emissioni di CO₂ equivalente / unità di attività", "Se le emissioni crescono del 10% e la produzione del 25%, l’intensità per pezzo diventa 1,10 / 1,25 = 88% di prima."]
+  // Lectures 24–25: non-financial indicators, dashboards and sustainability.
+  ["KPIs and sustainability", [
+    ["How do you calculate the on-time delivery rate?", "On-time delivery (%) = orders delivered on time / total orders shipped × 100", "For comparisons, use the same reporting period, promised deadline and definition of delivery across sites."],
+    ["How do you measure emissions intensity per unit of output?", "Emissions intensity = tonnes of CO₂ equivalent / units of output", "If emissions rise by 10% and output rises by 25% within the same reporting boundary, intensity falls to 1.10 / 1.25 = 88% of its previous level."]
   ]]
 ];

@@ -389,7 +389,7 @@
   async function clientTalk(npc) {
     const s = S(), c = clientHere(s);
     const lines = {
-      forno: "Buongiorno! I dropped my papers in the inbox. There's flour on some of them. Sorry.",
+      forno: "Good morning! I dropped my papers in the inbox. There's flour on some of them. Sorry.",
       verdi: "Documents are in the inbox. We bill by the hour, so… no pressure.",
       hotel: "Our papers are in the inbox. Please file them before the summer season!",
       pixel: "Our docs are in the inbox. Also: is a GitHub subscription an asset? Asking for a friend."
@@ -1167,11 +1167,11 @@
     const cards = index => groups[index][1].map(([prompt, formula, explanation]) =>
       `<details><summary>${esc(prompt)}</summary><p><strong>${esc(formula)}</strong></p><p>${esc(explanation)}</p></details>`
     ).join("");
-    return screen(`<section data-formula-review lang="it"><h2>Ripasso formule</h2>
-      <label>Argomento <select data-topic-picker>${groups.map(([name], i) => `<option value="${i}">${esc(name)}</option>`).join("")}</select></label>
-      <p class="small">Prova a ricordare la formula, poi apri la domanda per verificarla.</p>
+    return screen(`<section data-formula-review><h2>Formula Review</h2>
+      <label>Topic <select data-topic-picker>${groups.map(([name], i) => `<option value="${i}">${esc(name)}</option>`).join("")}</select></label>
+      <p class="small">Recall the formula, then open the question to check your answer.</p>
       <div data-formula-cards>${cards(0)}</div>
-      <div class="menu-list"><button type="button" data-formula-back>▸ INDIETRO</button></div></section>`, (root, done) => {
+      <div class="menu-list"><button type="button" data-formula-back>▸ BACK</button></div></section>`, (root, done) => {
       const picker = root.querySelector("[data-topic-picker]");
       picker.focus();
       root.onchange = () => { root.querySelector("[data-formula-cards]").innerHTML = cards(Number(picker.value)); };
@@ -1208,7 +1208,7 @@
         <button data-m="weak">▸ EXAM PREP · WEAK SPOTS</button>
         <button data-m="ladder">▸ CAREER LADDER</button>
         <button data-m="codex">▸ CODEX</button>
-        <button data-m="formulas" lang="it">▸ RIPASSO FORMULE</button>
+        <button data-m="formulas">▸ FORMULA REVIEW</button>
         <a class="menu-link" href="${E.contactHref()}">✉ SUGGESTIONS OR THANKS</a>
         <button data-m="title">▸ TITLE SCREEN</button>
         <button data-m="close">▸ BACK TO WORK</button>

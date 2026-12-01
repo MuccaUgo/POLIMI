@@ -8,7 +8,7 @@
   const TILE = 16, VW = 10, VH = 9;
   const DELTA = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   const CAREER_KEY = "afc_career";
-  const VERSION = 29;
+  const VERSION = 30;
   const GAME_URL = "https://muccaugo.github.io/POLIMI/quest/";
   // Installing on the Home screen. Android/Chrome offers its own install prompt; iPhone needs Safari's Share menu.
   let installEvt = null;
@@ -304,7 +304,7 @@
         <div class="menu-list">
           ${job ? `<button data-t="cgo">▸ CONTINUE · ${esc((OL.rankFor(OL.normalizeCareer(job)).name || "").toUpperCase())}</button>` : ""}
           <button data-t="cnew">▸ NEW CAREER</button>
-          <button data-t="formulas" lang="it">▸ RIPASSO FORMULE</button>
+          <button data-t="formulas">▸ FORMULA REVIEW</button>
         </div>
       </div>
       ${isInstalled() ? "" : `<div class="install"><b>📲 Add it to your Home screen</b><p>${esc(INSTALL_HOWTO[platform()])}</p>
